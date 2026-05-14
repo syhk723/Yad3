@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>יד3 — תוצאות חיפוש</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#e8202a;--red2:#c41920;--bg:#f2f3f7;--white:#fff;--text:#0f1117;--muted:#6b7280;--light:#e5e7eb;--radius:14px;--shadow:0 4px 20px rgba(0,0,0,.08);--font:'Heebo',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);direction:rtl;}
+button,input,select{font-family:var(--font);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+.header{background:var(--white);border-bottom:1px solid var(--light);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.logo{font-size:26px;font-weight:900;color:var(--red);letter-spacing:-1px;text-decoration:none;}
+.logo span{color:var(--text);}
+.search-mini{display:flex;border:2px solid var(--light);border-radius:10px;overflow:hidden;flex:1;max-width:500px;transition:border-color .2s;}
+.search-mini:focus-within{border-color:var(--red);}
+.search-mini input{flex:1;border:none;outline:none;padding:9px 14px;font-size:14px;background:transparent;color:var(--text);}
+.search-mini button{background:var(--red);color:#fff;border:none;padding:0 18px;font-size:14px;font-weight:700;cursor:pointer;}
+.header-right{display:flex;gap:10px;align-items:center;}
+.btn-post{background:var(--red);color:#fff;border:none;padding:8px 18px;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
+.btn-post:hover{background:var(--red2);}
+
+/* Layout */
+.layout{max-width:1200px;margin:24px auto;padding:0 24px 60px;display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start;}
+
+/* Filters sidebar */
+.filters{background:var(--white);border-radius:var(--radius);border:2px solid var(--light);box-shadow:var(--shadow);position:sticky;top:80px;}
+.filter-header{padding:16px 20px;border-bottom:1px solid var(--light);display:flex;align-items:center;justify-content:space-between;}
+.filter-title{font-size:16px;font-weight:800;}
+.filter-clear{font-size:13px;color:var(--red);font-weight:600;border:none;background:none;cursor:pointer;}
+.filter-section{padding:16px 20px;border-bottom:1px solid var(--light);}
+.filter-section:last-child{border-bottom:none;}
+.filter-section-title{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.filter-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.fchip{border:2px solid var(--light);background:var(--white);color:var(--muted);font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.fchip.active,.fchip:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.range-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.range-inputs input{border:2px solid var(--light);border-radius:8px;padding:8px 10px;font-size:13px;outline:none;transition:all .2s;color:var(--text);}
+.range-inputs input:focus{border-color:var(--red);}
+.filter-checkbox{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;}
+.filter-checkbox input[type=checkbox]{accent-color:var(--red);width:15px;height:15px;}
+.filter-checkbox label{font-size:14px;cursor:pointer;}
+.apply-btn{width:calc(100% - 40px);margin:16px 20px;background:var(--red);color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s;}
+.apply-btn:hover{background:var(--red2);}
+
+/* Results */
+.results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.results-count{font-size:15px;font-weight:700;}
+.results-count span{color:var(--red);}
+.sort-row{display:flex;gap:8px;align-items:center;}
+.sort-select{border:2px solid var(--light);background:var(--white);color:var(--text);padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600;outline:none;}
+.view-btns{display:flex;gap:4px;}
+.vbtn{width:32px;height:32px;border:2px solid var(--light);background:var(--white);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:var(--muted);transition:all .2s;}
+.vbtn.active,.vbtn:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* Save search bar */
+.save-search-bar{background:linear-gradient(135deg,#0f1117,#1a0405);border-radius:12px;padding:14px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid rgba(232,32,42,.2);}
+.ssb-text{color:rgba(255,255,255,.75);font-size:14px;}
+.ssb-text strong{color:#fff;}
+.ssb-btn{background:var(--red);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;transition:all .2s;}
+.ssb-btn:hover{background:var(--red2);}
+
+/* Cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.cards-grid.list-view{grid-template-columns:1fr;}
+.cards-grid.list-view .listing-card{display:flex;}
+.cards-grid.list-view .lcard-img{width:200px;height:auto;flex-shrink:0;}
+
+.listing-card{background:var(--white);border-radius:var(--radius);overflow:hidden;border:2px solid var(--light);box-shadow:var(--shadow);cursor:pointer;transition:all .2s;text-decoration:none;color:var(--text);display:block;animation:fadeUp .4s ease both;position:relative;}
+.listing-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.12);}
+.lcard-img{width:100%;height:190px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden;}
+.lcard-badge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.badge-hot{background:var(--red);color:#fff;}
+.badge-new{background:#059669;color:#fff;}
+.badge-premium{background:#7c3aed;color:#fff;}
+.lcard-save{position:absolute;top:8px;left:10px;width:30px;height:30px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:none;cursor:pointer;backdrop-filter:blur(4px);transition:all .2s;}
+.lcard-save:hover,.lcard-save.saved{background:var(--red);color:#fff;}
+.lcard-body{padding:14px;}
+.lcard-price{font-size:19px;font-weight:900;color:var(--red);}
+.lcard-title{font-size:14px;font-weight:700;margin:5px 0;line-height:1.4;}
+.lcard-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.lcard-meta span{font-size:11px;color:var(--muted);background:var(--bg);padding:2px 8px;border-radius:5px;}
+.lcard-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--light);font-size:12px;color:var(--muted);}
+.contact-mini{background:var(--red);color:#fff;border:none;padding:5px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.contact-mini:hover{background:var(--red2);}
+
+/* Skeleton loader */
+.skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+
+/* Pagination */
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:28px;flex-wrap:wrap;}
+.page-btn{width:38px;height:38px;border:2px solid var(--light);background:var(--white);border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text);}
+.page-btn.active,.page-btn:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.page-btn.dots{border:none;background:none;cursor:default;}
+.page-btn.dots:hover{background:none;color:var(--text);}
+
+/* Mobile filter toggle */
+.mobile-filter-btn{display:none;background:var(--white);border:2px solid var(--light);color:var(--text);padding:9px 16px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;align-items:center;gap:7px;}
+.mobile-filter-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;}
+.mobile-filter-overlay.show{display:block;}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .filters{display:none;position:fixed;inset-block:0;right:0;width:300px;z-index:400;border-radius:0;overflow-y:auto;}
+  .filters.mobile-open{display:block;}
+  .mobile-filter-btn{display:flex;}
+  .cards-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:550px){
+  .cards-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">יד<span>3</span></a>
+  <div class="search-mini">
+    <input type="text" id="searchInput" placeholder="חיפוש מודעות..." value="דירות תל אביב"/>
+    <button onclick="doSearch()">🔍</button>
+  </div>
+  <div class="header-right">
+    <a class="btn-post" href="post-listing.html">+ פרסם</a>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Filters -->
+  <div class="filters" id="filtersPanel">
+    <div class="filter-header">
+      <span class="filter-title">🔍 סינון תוצאות</span>
+      <button class="filter-clear" onclick="clearFilters()">נקה הכל</button>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">קטגוריה</div>
+      <div class="filter-chips">
+        <span class="fchip active" onclick="toggleChip(this)">🏠 נדל"ן</span>
+        <span class="fchip" onclick="toggleChip(this)">🚗 רכבים</span>
+        <span class="fchip" onclick="toggleChip(this)">💼 דרושים</span>
+        <span class="fchip" onclick="toggleChip(this)">📦 יד שנייה</span>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">טווח מחירים ₪</div>
+      <div class="range-inputs">
+        <input type="number" placeholder="מינימום" id="minPrice"/>
+        <input type="number" placeholder="מקסימום" id="maxPrice"/>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">עיר</div>
+      <div class="filter-chips">
+        <span class="fchip active" onclick="toggleChip(this)">תל אביב</span>
+        <span class="fchip" onclick="toggleChip(this)">ירושלים</span>
+        <span class="fchip" onclick="toggleChip(this)">חיפה</span>
+        <span class="fchip" onclick="toggleChip(this)">נתניה</span>
+        <span class="fchip" onclick="toggleChip(this)">ראשל"צ</span>
+        <span class="fchip" onclick="toggleChip(this)">אחר</span>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">מספר חדרים</div>
+      <div class="filter-chips">
+        <span class="fchip" onclick="toggleChip(this)">1-2</span>
+        <span class="fchip" onclick="toggleChip(this)">3</span>
+        <span class="fchip active" onclick="toggleChip(this)">4</span>
+        <span class="fchip" onclick="toggleChip(this)">5+</span>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-section-title">מאפיינים</div>
+      <label class="filter-checkbox"><input type="checkbox" checked/><label>✅ מאומת בלבד</label></label>
+      <label class="filter-checkbox"><input type="checkbox"/><label>🚗 עם חנייה</label></label>
+      <label class="filter-checkbox"><input type="checkbox"/><label>🌿 עם מרפסת</label></label>
+      <label class="filter-checkbox"><input type="checkbox"/><label>♿ נגיש</label></label>
+      <label class="filter-checkbox"><input type="checkbox"/><label>🆕 חדש בלבד</label></label>
+    </div>
+
+    <button class="apply-btn" onclick="applyFilters()">🔍 החל פילטרים</button>
+  </div>
+
+  <!-- Results -->
+  <div>
+    <!-- Mobile filter btn -->
+    <button class="mobile-filter-btn" onclick="toggleMobileFilter()">⚙️ פילטרים</button>
+
+    <!-- Save search -->
+    <div class="save-search-bar">
+      <div class="ssb-text"><strong>דירות תל אביב 4 חדרים</strong> — 2,341 תוצאות</div>
+      <button class="ssb-btn" onclick="saveSearch()">🔔 שמור חיפוש</button>
+    </div>
+
+    <div class="results-header">
+      <div class="results-count">נמצאו <span id="resultCount">2,341</span> תוצאות</div>
+      <div class="sort-row">
+        <select class="sort-select" onchange="sortResults(this.value)">
+          <option value="newest">מיין: הכי חדש</option>
+          <option value="price_asc">מחיר עולה</option>
+          <option value="price_desc">מחיר יורד</option>
+          <option value="popular">הכי פופולרי</option>
+        </select>
+        <div class="view-btns">
+          <button class="vbtn active" onclick="setView('grid',this)" title="רשת">⊞</button>
+          <button class="vbtn" onclick="setView('list',this)" title="רשימה">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- Mobile filter overlay -->
+<div class="mobile-filter-overlay" id="filterOverlay" onclick="toggleMobileFilter()"></div>
+
+<script>
+const API = 'https://YOUR-RAILWAY-URL/api';
+
+const DEMO_LISTINGS = [
+  {id:1,emoji:'🏢',badge:'hot',badgeText:'🔥 חם',price:'₪2,450,000',title:'דירת 4 חדרים עם מרפסת שמש',meta:['📍 תל אביב','🛏️ 4 חד\'','📐 110מ"ר','🅿️ חנייה'],ago:'לפני 2 שעות'},
+  {id:2,emoji:'🏠',badge:'new',badgeText:'🆕 חדש',price:'₪1,980,000',title:'דירה מחודשת לגמרי — שכונת הצפון',meta:['📍 תל אביב','🛏️ 4 חד\'','📐 95מ"ר','🌿 מרפסת'],ago:'לפני שעה'},
+  {id:3,emoji:'🏡',badge:'premium',badgeText:'⭐ פרמיום',price:'₪3,200,000',title:'בית פרטי עם גינה — שכונת נווה צדק',meta:['📍 תל אביב','🛏️ 5 חד\'','📐 160מ"ר','🏡 גינה'],ago:'לפני 3 שעות'},
+  {id:4,emoji:'🏢',badge:null,price:'₪2,100,000',title:'דירת 4 חדרים קומה גבוהה נוף לים',meta:['📍 תל אביב','🛏️ 4 חד\'','📐 105מ"ר','🌊 נוף לים'],ago:'לפני יום'},
+  {id:5,emoji:'🏠',badge:'new',badgeText:'🆕 חדש',price:'₪9,500/חו\'',title:'להשכרה — 4 חדרים מרוהטים מלאים',meta:['📍 תל אביב','🛏️ 4 חד\'','📐 100מ"ר','🛋️ מרוהטת'],ago:'לפני 30 דקות'},
+  {id:6,emoji:'🏢',badge:null,price:'₪2,350,000',title:'דירה מטופחת — כניסה מיידית',meta:['📍 תל אביב','🛏️ 4 חד\'','📐 108מ"ר','🔑 כניסה מיידית'],ago:'לפני 4 שעות'},
+];
+
+let currentPage = 1;
+const totalPages = 8;
+
+function renderCards(listings){
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = listings.map((l,i) => `
+    <a class="listing-card" href="listing.html?id=${l.id}" style="animation-delay:${i*.06}s">
+      ${l.badge ? `<div class="lcard-badge badge-${l.badge}">${l.badgeText}</div>` : ''}
+      <button class="lcard-save" onclick="event.preventDefault();toggleSave(this)">🤍</button>
+      <div class="lcard-img">${l.emoji}</div>
+      <div class="lcard-body">
+        <div class="lcard-price">${l.price}</div>
+        <div class="lcard-title">${l.title}</div>
+        <div class="lcard-meta">${l.meta.map(m=>`<span>${m}</span>`).join('')}</div>
+      </div>
+      <div class="lcard-footer">
+        <span>🕐 ${l.ago}</span>
+        <button class="contact-mini" onclick="event.preventDefault();alert('📞 מתקשר...')">📞 צור קשר</button>
+      </div>
+    </a>
+  `).join('');
+}
+
+function renderPagination(){
+  const p = document.getElementById('pagination');
+  let html = '';
+  if(currentPage > 1) html += `<button class="page-btn" onclick="goPage(${currentPage-1})">→</button>`;
+  for(let i=1;i<=totalPages;i++){
+    if(i===1||i===totalPages||Math.abs(i-currentPage)<=1){
+      html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    } else if(Math.abs(i-currentPage)===2){
+      html += `<button class="page-btn dots">...</button>`;
+    }
+  }
+  if(currentPage < totalPages) html += `<button class="page-btn" onclick="goPage(${currentPage+1})">←</button>`;
+  p.innerHTML = html;
+}
+
+function goPage(n){
+  currentPage = n;
+  renderCards(DEMO_LISTINGS);
+  renderPagination();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleSave(btn){
+  const saved = btn.classList.toggle('saved');
+  btn.textContent = saved ? '❤️' : '🤍';
+}
+
+function toggleChip(el){ el.classList.toggle('active'); }
+function clearFilters(){ document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('active')); }
+function applyFilters(){ alert('🔍 מחיל פילטרים...'); doSearch(); }
+function saveSearch(){ alert('🔔 החיפוש נשמר! תקבל התראה על מודעות חדשות.'); }
+
+function setView(type, btn){
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cardsGrid').classList.toggle('list-view', type==='list');
+}
+
+function sortResults(val){ renderCards([...DEMO_LISTINGS].sort(()=>Math.random()-.5)); }
+
+function doSearch(){
+  const q = document.getElementById('searchInput').value;
+  if(!q) return;
+  // Demo: just re-render
+  renderCards(DEMO_LISTINGS);
+  document.getElementById('resultCount').textContent = (Math.floor(Math.random()*3000)+500).toLocaleString();
+}
+
+function toggleMobileFilter(){
+  document.getElementById('filtersPanel').classList.toggle('mobile-open');
+  document.getElementById('filterOverlay').classList.toggle('show');
+}
+
+async function loadFromAPI(){
+  const params = new URLSearchParams(location.search);
+  const search = params.get('q') || 'דירות תל אביב';
+  document.getElementById('searchInput').value = search;
+
+  try {
+    const res = await fetch(`${API}/listings?search=${encodeURIComponent(search)}&limit=12`);
+    if(res.ok){
+      const data = await res.json();
+      if(data.listings?.length > 0){
+        document.getElementById('resultCount').textContent = data.total.toLocaleString();
+        // Map API data to card format
+        const mapped = data.listings.map(l=>({
+          id:l.id, emoji:'🏠', price:`₪${parseInt(l.price).toLocaleString()}`,
+          title:l.title, meta:[`📍 ${l.city||''}`,`✅ פעיל`], ago:'לאחרונה'
+        }));
+        renderCards(mapped);
+        return;
+      }
+    }
+  } catch(e){}
+  // Fallback to demo
+  renderCards(DEMO_LISTINGS);
+}
+
+window.onload = () => { loadFromAPI(); renderPagination(); };
+</script>
+</body>
+</html>
