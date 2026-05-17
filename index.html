@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>יד3 — הלוח החכם של ישראל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#e8202a;--red2:#c41920;--red3:#ff4a52;--bg:#f2f3f7;--white:#fff;--text:#0f1117;--muted:#6b7280;--light:#e5e7eb;--card:#fff;--shadow:0 2px 16px rgba(0,0,0,.07);--shadow2:0 12px 40px rgba(0,0,0,.13);--radius:14px;--font:'Heebo',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);direction:rtl;}
+a{text-decoration:none;color:inherit;}
+button{font-family:var(--font);cursor:pointer;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+@keyframes blink{50%{opacity:0;}}
+@keyframes count{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0a0b10 0%,#180304 45%,#220506 100%);padding:60px 24px 0;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(232,32,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(232,32,42,.06) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;}
+.hero-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(232,32,42,.22) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,32,42,.12);border:1px solid rgba(232,32,42,.28);color:#ff9a9e;font-size:12px;font-weight:700;padding:5px 16px;border-radius:20px;margin-bottom:22px;letter-spacing:.4px;animation:fadeUp .6s ease;}
+.live-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:blink 1.2s infinite;}
+.hero h1{font-size:54px;font-weight:900;color:#fff;line-height:1.12;margin-bottom:14px;animation:fadeUp .7s ease .05s both;}
+.hero h1 em{color:var(--red);font-style:normal;}
+.hero-sub{font-size:18px;color:rgba(255,255,255,.6);margin-bottom:38px;animation:fadeUp .7s ease .1s both;}
+.hero-search-box{max-width:680px;margin:0 auto 30px;animation:fadeUp .7s ease .15s both;}
+.hero-search{display:flex;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;}
+.hs-cat{border:none;outline:none;background:#f8f9fc;padding:0 16px;font-size:14px;font-weight:700;color:#0f1117;border-left:2px solid #e5e7eb;min-width:130px;font-family:var(--font);cursor:pointer;}
+.hs-input{flex:1;border:none;outline:none;padding:18px;font-size:16px;color:#0f1117;font-family:var(--font);}
+.hs-input::placeholder{color:#9ca3af;}
+.hs-btn{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:none;padding:0 32px;font-size:16px;font-weight:800;font-family:var(--font);cursor:pointer;transition:filter .2s;}
+.hs-btn:hover{filter:brightness(1.1);}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;animation:fadeUp .7s ease .2s both;margin-bottom:40px;}
+.hero-tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.7);font-size:13px;padding:5px 14px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.hero-tag:hover{background:rgba(232,32,42,.22);border-color:rgba(232,32,42,.4);color:#fff;}
+/* stats strip */
+.stats-strip{background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.06);padding:20px 0;}
+.stats-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:center;gap:52px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-size:26px;font-weight:900;color:#fff;}
+.stat-num em{color:var(--red);font-style:normal;}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.45);margin-top:3px;}
+
+/* ── MAIN ── */
+.main{max-width:1200px;margin:0 auto;padding:36px 24px 60px;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.sec-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:9px;}
+.sec-link{color:var(--red);font-size:13px;font-weight:700;}
+.sec-link:hover{text-decoration:underline;}
+
+/* ── AI BANNER ── */
+.ai-banner{background:linear-gradient(135deg,#0a0b10,#1c0507,#0a0b10);border:1px solid rgba(232,32,42,.25);border-radius:18px;padding:26px 30px;margin-bottom:34px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;animation:fadeUp .6s ease;}
+.ai-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(232,32,42,.07),transparent,rgba(255,107,53,.07));}
+.ai-emoji{font-size:46px;flex-shrink:0;animation:float 3s ease-in-out infinite;position:relative;}
+.ai-content{flex:1;position:relative;}
+.ai-content h3{font-size:19px;font-weight:800;color:#fff;margin-bottom:5px;}
+.ai-content p{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:14px;}
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.ai-chip{background:rgba(232,32,42,.13);border:1px solid rgba(232,32,42,.22);color:#ff9a9e;font-size:13px;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.ai-chip:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.ai-cta{background:linear-gradient(135deg,var(--red),#ff6b35);color:#fff;border:none;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:800;flex-shrink:0;cursor:pointer;font-family:var(--font);box-shadow:0 6px 20px rgba(232,32,42,.35);transition:all .2s;position:relative;}
+.ai-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,32,42,.45);}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:13px;margin-bottom:34px;}
+.cat-card{background:var(--card);border:2px solid var(--light);border-radius:var(--radius);padding:22px 14px;text-align:center;cursor:pointer;transition:all .22s;box-shadow:var(--shadow);animation:fadeUp .5s ease both;}
+.cat-card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:var(--shadow2);}
+.cat-icon{font-size:30px;margin-bottom:9px;}
+.cat-name{font-size:13px;font-weight:800;margin-bottom:3px;}
+.cat-count{font-size:11px;color:var(--muted);}
+
+/* ── LISTINGS ── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.filter-chips{display:flex;gap:7px;flex-wrap:wrap;}
+.fchip{background:var(--card);border:2px solid var(--light);color:var(--muted);font-size:13px;font-weight:600;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.fchip.active,.fchip:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.sort-sel{border:2px solid var(--light);background:var(--card);color:var(--text);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;outline:none;font-family:var(--font);}
+
+.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:34px;}
+.lcard{background:var(--card);border-radius:var(--radius);overflow:hidden;border:2px solid var(--light);box-shadow:var(--shadow);cursor:pointer;transition:all .22s;position:relative;animation:fadeUp .5s ease both;display:block;color:var(--text);}
+.lcard:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:var(--shadow2);}
+.lcard-img{width:100%;height:195px;background:linear-gradient(135deg,#f5f5f5,#ebebeb);display:flex;align-items:center;justify-content:center;font-size:68px;}
+.lcard-badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:3px 11px;border-radius:20px;}
+.badge-hot{background:var(--red);color:#fff;}
+.badge-new{background:#059669;color:#fff;}
+.badge-premium{background:#7c3aed;color:#fff;}
+.badge-verified{background:#2563eb;color:#fff;}
+.lcard-save{position:absolute;top:10px;left:11px;width:32px;height:32px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:none;cursor:pointer;backdrop-filter:blur(4px);transition:all .2s;}
+.lcard-save:hover,.lcard-save.saved{background:var(--red);color:#fff;}
+.lcard-body{padding:15px;}
+.lcard-price{font-size:20px;font-weight:900;color:var(--red);}
+.lcard-title{font-size:14px;font-weight:700;margin:5px 0 8px;line-height:1.4;}
+.lcard-meta{display:flex;flex-wrap:wrap;gap:5px;}
+.lcard-meta span{font-size:11px;color:var(--muted);background:var(--bg);padding:3px 8px;border-radius:6px;}
+.lcard-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;border-top:1px solid var(--light);font-size:12px;color:var(--muted);}
+.lcard-contact{background:var(--red);color:#fff;border:none;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s;}
+.lcard-contact:hover{background:var(--red2);}
+
+/* ── TRENDING ── */
+.trending-list{background:var(--card);border:2px solid var(--light);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:34px;}
+.trend-item{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--light);cursor:pointer;transition:background .2s;}
+.trend-item:last-child{border-bottom:none;}
+.trend-item:hover{background:var(--bg);}
+.trend-rank{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0;}
+.trend-body{flex:1;}
+.trend-name{font-size:15px;font-weight:700;}
+.trend-meta{font-size:12px;color:var(--muted);}
+.trend-price{font-size:16px;font-weight:900;color:var(--red);}
+
+/* ── FEATURES ── */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px;}
+.feat-card{background:var(--card);border:2px solid var(--light);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:all .22s;animation:fadeUp .5s ease both;}
+.feat-card:hover{border-color:var(--red);box-shadow:var(--shadow2);}
+.feat-icon{font-size:32px;margin-bottom:11px;}
+.feat-title{font-size:16px;font-weight:800;margin-bottom:6px;}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* ── PROMO ── */
+.promo{background:linear-gradient(135deg,#0a0b10,#180304);border-radius:18px;padding:34px 40px;margin-bottom:34px;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid rgba(232,32,42,.18);position:relative;overflow:hidden;}
+.promo::after{content:'💎';font-size:150px;position:absolute;left:-16px;bottom:-28px;opacity:.05;}
+.promo-content h2{font-size:24px;font-weight:900;color:#fff;margin-bottom:6px;}
+.promo-content p{font-size:14px;color:rgba(255,255,255,.55);}
+.promo-btn{background:linear-gradient(135deg,var(--red),#ff6b35);color:#fff;border:none;padding:14px 26px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:var(--font);flex-shrink:0;box-shadow:0 8px 22px rgba(232,32,42,.38);transition:all .2s;}
+.promo-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,32,42,.48);}
+
+/* ── REVIEWS ── */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px;}
+.review-card{background:var(--card);border:2px solid var(--light);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);animation:fadeUp .5s ease both;}
+.review-stars{color:#f59e0b;font-size:16px;margin-bottom:8px;}
+.review-text{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:13px;}
+.review-author{display:flex;align-items:center;gap:10px;}
+.review-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;}
+.review-name{font-size:14px;font-weight:700;}
+.review-date{font-size:12px;color:var(--muted);}
+
+/* ── FOOTER ── */
+footer{background:var(--white);border-top:1px solid var(--light);padding:48px 24px 24px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+.footer-brand-logo{font-size:28px;font-weight:900;color:var(--red);letter-spacing:-1px;margin-bottom:12px;display:block;}
+.footer-brand p{font-size:14px;color:var(--muted);line-height:1.7;max-width:240px;}
+.footer-social{display:flex;gap:9px;margin-top:16px;}
+.soc-btn{width:36px;height:36px;border-radius:9px;border:2px solid var(--light);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .2s;}
+.soc-btn:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.footer-col h4{font-size:13px;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:.4px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:9px;}
+.footer-col ul li a{font-size:13px;color:var(--muted);transition:color .2s;}
+.footer-col ul li a:hover{color:var(--red);}
+.footer-bottom{border-top:1px solid var(--light);padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+.footer-links{display:flex;gap:16px;}
+.footer-links a{color:var(--muted);transition:color .2s;}
+.footer-links a:hover{color:var(--red);}
+
+/* ── FLOAT ── */
+.float-btn{position:fixed;bottom:24px;left:24px;z-index:300;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:none;border-radius:50px;padding:14px 22px;font-size:14px;font-weight:800;font-family:var(--font);display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(232,32,42,.45);cursor:pointer;transition:all .2s;animation:fadeUp .8s ease .4s both;}
+.float-btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(232,32,42,.55);}
+
+/* cookie */
+.cookie{position:fixed;bottom:0;left:0;right:0;z-index:400;background:var(--white);border-top:1px solid var(--light);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -4px 18px rgba(0,0,0,.08);flex-wrap:wrap;}
+.cookie p{font-size:13px;color:var(--muted);}
+.cookie-ok{background:var(--red);color:#fff;border:none;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);}
+
+@media(max-width:1024px){.cat-grid{grid-template-columns:repeat(3,1fr);}.listings-grid{grid-template-columns:repeat(2,1fr);}.features-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;}.reviews-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:700px){.hero h1{font-size:32px;}.hero-search{flex-direction:column;border-radius:12px;}.cat-grid{grid-template-columns:repeat(2,1fr);}.listings-grid{grid-template-columns:1fr;}.features-grid{grid-template-columns:1fr;}.reviews-grid{grid-template-columns:1fr;}.promo{flex-direction:column;}.footer-grid{grid-template-columns:1fr;}.ai-banner{flex-direction:column;}.stats-inner{gap:24px;}}
+</style>
+</head>
+<body>
+
+<div id="yad3-header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="live-dot"></span> <span id="liveCount">4,218,433</span> מודעות פעילות עכשיו</div>
+    <h1>הלוח <em>החכם</em> של ישראל 🇮🇱</h1>
+    <p class="hero-sub">קנה, מכור ומצא — מהיר יותר, חכם יותר, ישראלי יותר</p>
+    <div class="hero-search-box">
+      <div class="hero-search">
+        <select class="hs-cat" id="heroCat">
+          <option>🏠 נדל"ן</option><option>🚗 רכבים</option><option>💼 דרושים</option>
+          <option>📦 יד שנייה</option><option>🐾 בעלי חיים</option><option>🔍 הכל</option>
+        </select>
+        <input class="hs-input" id="heroQ" placeholder="לאיזה עיר? מה המחיר? כמה חדרים?" onkeydown="if(event.key==='Enter')heroSearch()"/>
+        <button class="hs-btn" onclick="heroSearch()">🔍 חפש</button>
+      </div>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag" onclick="quickSearch('דירות תל אביב')">📍 תל אביב</span>
+      <span class="hero-tag" onclick="quickSearch('דירות ירושלים')">📍 ירושלים</span>
+      <span class="hero-tag" onclick="quickSearch('4 חדרים')">🛏️ 4 חדרים</span>
+      <span class="hero-tag" onclick="quickSearch('טויוטה')">🚗 טויוטה</span>
+      <span class="hero-tag" onclick="quickSearch('Full Stack')">💻 הייטק</span>
+      <span class="hero-tag" onclick="quickSearch('אייפון')">📱 אייפון</span>
+      <span class="hero-tag" onclick="quickSearch('גור')">🐾 גורים</span>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat"><div class="stat-num" id="s1">0</div><div class="stat-lbl">מודעות פעילות</div></div>
+      <div class="stat"><div class="stat-num" id="s2">0</div><div class="stat-lbl">מודעות חדשות היום</div></div>
+      <div class="stat"><div class="stat-num" id="s3">0</div><div class="stat-lbl">משתמשים רשומים</div></div>
+      <div class="stat"><div class="stat-num" id="s4">0<em>%</em></div><div class="stat-lbl">שביעות רצון</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- AI Banner -->
+  <div class="ai-banner">
+    <div class="ai-emoji">🤖</div>
+    <div class="ai-content">
+      <h3>חיפוש AI חכם — חדש ב-יד3!</h3>
+      <p>תאר מה אתה מחפש בעברית פשוטה — ה-AI שלנו ימצא את ההתאמה המושלמת</p>
+      <div class="ai-chips">
+        <span class="ai-chip" onclick="quickSearch('דירה ליד הים')">🏖️ "דירה ליד הים"</span>
+        <span class="ai-chip" onclick="quickSearch('רכב משפחתי')">🚗 "רכב משפחתי"</span>
+        <span class="ai-chip" onclick="quickSearch('הייטק מהבית')">💻 "עבודה מהבית"</span>
+        <span class="ai-chip" onclick="quickSearch('אופניים ילד')">🚲 "אופניים לילד"</span>
+      </div>
+    </div>
+    <button class="ai-cta" onclick="quickSearch('')">נסה עכשיו →</button>
+  </div>
+
+  <!-- Categories -->
+  <div class="sec-head"><h2 class="sec-title">🗂️ קטגוריות</h2><a class="sec-link" href="search.html">הכל ←</a></div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="goCat('נדל&quot;ן')" style="animation-delay:.04s"><div class="cat-icon">🏠</div><div class="cat-name">נדל"ן</div><div class="cat-count" id="cnt-real">טוען...</div></div>
+    <div class="cat-card" onclick="goCat('רכבים')" style="animation-delay:.08s"><div class="cat-icon">🚗</div><div class="cat-name">רכבים</div><div class="cat-count" id="cnt-cars">טוען...</div></div>
+    <div class="cat-card" onclick="goCat('דרושים')" style="animation-delay:.12s"><div class="cat-icon">💼</div><div class="cat-name">דרושים</div><div class="cat-count" id="cnt-jobs">טוען...</div></div>
+    <div class="cat-card" onclick="goCat('יד שנייה')" style="animation-delay:.16s"><div class="cat-icon">📦</div><div class="cat-name">יד שנייה</div><div class="cat-count" id="cnt-used">טוען...</div></div>
+    <div class="cat-card" onclick="goCat('בעלי חיים')" style="animation-delay:.2s"><div class="cat-icon">🐾</div><div class="cat-name">בעלי חיים</div><div class="cat-count" id="cnt-pets">טוען...</div></div>
+    <div class="cat-card" onclick="goCat('')" style="animation-delay:.24s"><div class="cat-icon">✈️</div><div class="cat-name">נופש</div><div class="cat-count">ביקוש גבוה</div></div>
+  </div>
+
+  <!-- Listings -->
+  <div class="sec-head"><h2 class="sec-title">🔥 מודעות חמות</h2><a class="sec-link" href="search.html">כל המודעות ←</a></div>
+  <div class="toolbar">
+    <div class="filter-chips">
+      <button class="fchip active" onclick="filterListings('',this)">🔥 הכל</button>
+      <button class="fchip" onclick="filterListings('נדל&quot;ן',this)">🏠 נדל"ן</button>
+      <button class="fchip" onclick="filterListings('רכבים',this)">🚗 רכבים</button>
+      <button class="fchip" onclick="filterListings('דרושים',this)">💼 דרושים</button>
+      <button class="fchip" onclick="filterListings('יד שנייה',this)">📦 יד שנייה</button>
+    </div>
+    <select class="sort-sel" onchange="sortListings(this.value)">
+      <option value="new">הכי חדש</option><option value="views">הכי נצפה</option><option value="price_asc">מחיר עולה</option><option value="price_desc">מחיר יורד</option>
+    </select>
+  </div>
+  <div class="listings-grid" id="listingsGrid"></div>
+
+  <!-- Trending -->
+  <div class="sec-head"><h2 class="sec-title">📈 טרנדינג עכשיו</h2></div>
+  <div class="trending-list" id="trendingList"></div>
+
+  <!-- Features -->
+  <div class="sec-head"><h2 class="sec-title">⚡ למה יד3?</h2></div>
+  <div class="features-grid">
+    <div class="feat-card" style="animation-delay:.04s"><div class="feat-icon">🤖</div><div class="feat-title">AI חיפוש חכם</div><div class="feat-desc">תאר בעברית מה אתה מחפש — ה-AI מוצא את ההתאמות הטובות ביותר תוך שניות.</div></div>
+    <div class="feat-card" style="animation-delay:.08s"><div class="feat-icon">🛡️</div><div class="feat-title">אימות מודעות</div><div class="feat-desc">מערכת חכמה שמזהה מודעות חשודות ומגינה עליך מהונאות בזמן אמת.</div></div>
+    <div class="feat-card" style="animation-delay:.12s"><div class="feat-icon">🔔</div><div class="feat-title">התראות מיידיות</div><div class="feat-desc">שמור חיפוש וקבל התראה ברגע שמישהו מפרסם מה שחיפשת.</div></div>
+    <div class="feat-card" style="animation-delay:.16s"><div class="feat-icon">💬</div><div class="feat-title">צ'אט מאובטח</div><div class="feat-desc">דבר עם המוכר ישירות בלי לחשוף את המספר שלך.</div></div>
+    <div class="feat-card" style="animation-delay:.2s"><div class="feat-icon">🗺️</div><div class="feat-title">מפה אינטראקטיבית</div><div class="feat-desc">חפש לפי אזור על מפה ורואה מחירי ממוצע לפי שכונה.</div></div>
+    <div class="feat-card" style="animation-delay:.24s"><div class="feat-icon">📊</div><div class="feat-title">ניתוח מחירים</div><div class="feat-desc">גרפים השוואתיים — דע אם המחיר הוגן לפני שאתה מחליט.</div></div>
+  </div>
+
+  <!-- Promo -->
+  <div class="promo">
+    <div class="promo-content"><h2>שדרג למודעת פרמיום 🚀</h2><p>חשיפה פי 10 · מופיע ראשון בחיפוש · תג "מודעה מומלצת" · מוכר מהר יותר!</p></div>
+    <button class="promo-btn" onclick="YAD3.showToast('⭐ מעבר לשדרוג...')">שדרג עכשיו ←</button>
+  </div>
+
+  <!-- Reviews -->
+  <div class="sec-head"><h2 class="sec-title">⭐ מה אומרים המשתמשים</h2></div>
+  <div class="reviews-grid">
+    <div class="review-card" style="animation-delay:.04s"><div class="review-stars">★★★★★</div><div class="review-text">מצאתי דירה תוך 3 ימים! ממשק נוח ועדכני, חיפוש ה-AI עזר לי למצוא בדיוק מה שרציתי.</div><div class="review-author"><div class="review-av" style="background:linear-gradient(135deg,#e8202a,#ff6b35)">ד</div><div><div class="review-name">דנה כהן</div><div class="review-date">לפני שבוע</div></div></div></div>
+    <div class="review-card" style="animation-delay:.08s"><div class="review-stars">★★★★★</div><div class="review-text">מכרתי את הרכב תוך 24 שעות! התמונות הועלו בקלות והצ'אט עם הקונה היה נוח מאוד.</div><div class="review-author"><div class="review-av" style="background:linear-gradient(135deg,#2563eb,#7c3aed)">י</div><div><div class="review-name">יואב לוי</div><div class="review-date">לפני חודש</div></div></div></div>
+    <div class="review-card" style="animation-delay:.12s"><div class="review-stars">★★★★★</div><div class="review-text">ההתראות האוטומטיות הצילו אותי — קיבלתי נוטיפיקציה שנייה אחרי שמישהו פרסם מה שחיפשתי!</div><div class="review-author"><div class="review-av" style="background:linear-gradient(135deg,#059669,#0d9488)">מ</div><div><div class="review-name">מיכל אברהם</div><div class="review-date">לפני שבועיים</div></div></div></div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-brand-logo">יד3</span>
+        <p>הלוח החכם של ישראל — קנה, מכור ומצא בעזרת בינה מלאכותית. מעל 4 מיליון מודעות.</p>
+        <div class="footer-social">
+          <div class="soc-btn">📘</div><div class="soc-btn">📸</div><div class="soc-btn">🐦</div><div class="soc-btn">📺</div><div class="soc-btn">💬</div>
+        </div>
+      </div>
+      <div class="footer-col"><h4>לוח המודעות</h4><ul><li><a href="search.html?cat=נדל&quot;ן">נדל"ן למכירה</a></li><li><a href="search.html?cat=נדל&quot;ן">נדל"ן להשכרה</a></li><li><a href="search.html?cat=רכבים">רכבים</a></li><li><a href="search.html?cat=דרושים">דרושים</a></li><li><a href="search.html?cat=יד שנייה">יד שנייה</a></li></ul></div>
+      <div class="footer-col"><h4>על יד3</h4><ul><li><a href="#">אודות</a></li><li><a href="#">קריירה 🔥</a></li><li><a href="#">פרסום</a></li><li><a href="#">שותפויות</a></li></ul></div>
+      <div class="footer-col"><h4>עזרה</h4><ul><li><a href="#">מרכז עזרה</a></li><li><a href="#">בטיחות</a></li><li><a href="#">צור קשר</a></li><li><a href="#">תנאי שימוש</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 יד3 — כל הזכויות שמורות</span>
+      <div class="footer-links"><a href="#">תנאי שימוש</a><a href="#">פרטיות</a><a href="#">עוגיות</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="float-btn" onclick="window.location.href='post-listing.html'">＋ פרסם מודעה חינם</button>
+<div class="cookie" id="cookieBar"><p>אנו משתמשים בעוגיות לשיפור החוויה. <a href="#" style="color:var(--red)">מדיניות פרטיות</a></p><button class="cookie-ok" onclick="document.getElementById('cookieBar').style.display='none';localStorage.setItem('yad3_cookie','1')">הבנתי ✓</button></div>
+
+<script src="db.js"></script>
+<script>
+// Hide cookie if already accepted
+if(localStorage.getItem('yad3_cookie')) document.getElementById('cookieBar').style.display='none';
+
+// Animated counters
+function animCount(id, target, suffix=''){
+  const el = document.getElementById(id);
+  if(!el) return;
+  let cur = 0; const step = Math.ceil(target/55);
+  const t = setInterval(()=>{ cur=Math.min(cur+step,target); el.innerHTML = cur.toLocaleString('he-IL')+(suffix?`<em>${suffix}</em>`:''); if(cur>=target)clearInterval(t);},28);
+}
+setTimeout(()=>{ animCount('s1',4218433); animCount('s2',1847); animCount('s3',382104); animCount('s4',99,'%'); },400);
+
+// Category counts
+function updateCounts(){
+  const all = YAD3.getListings();
+  const count = (cat) => all.filter(l=>l.category===cat).length;
+  document.getElementById('cnt-real').textContent = count('נדל"ן') + ' מודעות';
+  document.getElementById('cnt-cars').textContent = count('רכבים') + ' מודעות';
+  document.getElementById('cnt-jobs').textContent = count('דרושים') + ' מודעות';
+  document.getElementById('cnt-used').textContent = count('יד שנייה') + ' מודעות';
+  document.getElementById('cnt-pets').textContent = count('בעלי חיים') + ' מודעות';
+}
+
+// Render listings
+function renderListings(filters={}){
+  const grid = document.getElementById('listingsGrid');
+  let listings = YAD3.getListings(filters).slice(0,6);
+  if(!listings.length){ grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">לא נמצאו מודעות</div>'; return; }
+  const badgeMap = {hot:'badge-hot 🔥 חם',new:'badge-new 🆕 חדש',premium:'badge-premium ⭐ פרמיום',verified:'badge-verified ✅ מאומת'};
+  grid.innerHTML = listings.map((l,i)=>{
+    const saved = YAD3.isFavorite(l.id);
+    const badge = l.badge && badgeMap[l.badge] ? badgeMap[l.badge].split(' ') : null;
+    return `<a class="lcard" href="listing.html?id=${l.id}" style="animation-delay:${i*.06}s">
+      ${badge?`<div class="lcard-badge ${badge[0]}">${badge.slice(1).join(' ')}</div>`:''}
+      <button class="lcard-save${saved?' saved':''}" onclick="event.preventDefault();toggleSave(this,'${l.id}')">${saved?'❤️':'🤍'}</button>
+      <div class="lcard-img">${l.emoji||'📦'}</div>
+      <div class="lcard-body">
+        <div class="lcard-price">${YAD3.formatPrice(l.price,l.priceType)}</div>
+        <div class="lcard-title">${l.title}</div>
+        <div class="lcard-meta">
+          ${l.city?`<span>📍 ${l.city}</span>`:''}
+          ${l.rooms?`<span>🛏️ ${l.rooms} חד'</span>`:''}
+          ${l.sqm?`<span>📐 ${l.sqm}מ"ר</span>`:''}
+          ${l.year?`<span>📅 ${l.year}</span>`:''}
+          ${l.km?`<span>🛣️ ${l.km.toLocaleString()}ק"מ</span>`:''}
+        </div>
+      </div>
+      <div class="lcard-footer">
+        <span>🕐 ${YAD3.timeAgo(l.createdAt)}</span>
+        <button class="lcard-contact" onclick="event.preventDefault();YAD3.showToast('📞 מתקשר ל${l.sellerName||\"המפרסם\"}...')">📞 צור קשר</button>
+      </div>
+    </a>`;
+  }).join('');
+}
+
+function toggleSave(btn, id){
+  const added = YAD3.toggleFavorite(id);
+  btn.textContent = added?'❤️':'🤍';
+  btn.classList.toggle('saved',added);
+  YAD3.showToast(added?'❤️ נשמר למועדפים':'💔 הוסר מהמועדפים');
+}
+
+let currentCat='', currentSort='new';
+function filterListings(cat,btn){
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat=cat;
+  renderListings({category:cat||undefined});
+}
+function sortListings(val){
+  currentSort=val;
+  let listings = YAD3.getListings({category:currentCat||undefined});
+  if(val==='price_asc') listings.sort((a,b)=>a.price-b.price);
+  else if(val==='price_desc') listings.sort((a,b)=>b.price-a.price);
+  else if(val==='views') listings.sort((a,b)=>b.views-a.views);
+  else listings.sort((a,b)=>b.createdAt-a.createdAt);
+  const grid = document.getElementById('listingsGrid');
+  const all = listings.slice(0,6);
+  // re-render simplified
+  renderListings({category:currentCat||undefined});
+}
+
+// Trending
+function renderTrending(){
+  const all = YAD3.getListings().sort((a,b)=>b.views-a.views).slice(0,5);
+  const colors=['#f59e0b','#9ca3af','#b45309','#6b7280','#6b7280'];
+  document.getElementById('trendingList').innerHTML = all.map((l,i)=>`
+    <div class="trend-item" onclick="window.location.href='listing.html?id=${l.id}'">
+      <div class="trend-rank" style="background:${colors[i]}">${i+1}</div>
+      <div class="trend-body"><div class="trend-name">${l.title}</div><div class="trend-meta">👁️ ${l.views} צפיות · ${l.city||''}</div></div>
+      <div class="trend-price">${YAD3.formatPrice(l.price,l.priceType)}</div>
+    </div>`).join('');
+}
+
+function heroSearch(){ window.location.href='search.html?q='+encodeURIComponent(document.getElementById('heroQ').value)+'&cat='+encodeURIComponent(document.getElementById('heroCat').value); }
+function quickSearch(q){ window.location.href='search.html?q='+encodeURIComponent(q); }
+function goCat(cat){ window.location.href='search.html?cat='+encodeURIComponent(cat); }
+
+// Init
+window.onload=()=>{ updateCounts(); renderListings(); renderTrending(); };
+</script>
+</body>
+</html>
